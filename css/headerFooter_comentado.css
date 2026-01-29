@@ -1,0 +1,436 @@
+/**
+ * ============================================================================
+ * FB Móveis e Eletros - Header & Footer Styles
+ * ============================================================================
+ * Arquivo centralizado para estilos do header, navegação e footer
+ * Usa variáveis CSS para manutenção e reutilização
+ * Orientado a componentes e responsivo
+ */
+
+/* ============================================================================
+   1. VARIÁVEIS GLOBAIS (CSS Custom Properties)
+   ============================================================================
+   Define cores, sombras, transições e dimensões usadas em todo o projeto
+ */
+:root {
+    /* Cores Principais */
+    --primary-color: #FF6B35;        /* Laranja vibrante - botões e destaque */
+    --secondary-color: #004E89;      /* Azul escuro - header e navbar */
+    --accent-color: #1B6CA8;         /* Azul médio - efeitos secundários */
+    
+    /* Cores de Texto */
+    --text-light: #ffffff;           /* Branco - texto em fundo escuro */
+    --text-dark: #222222;            /* Cinza muito escuro - texto principal */
+    
+    /* Cores de Fundo */
+    --bg-light: #f5f7fa;             /* Cinza claro - fundo principal */
+    --bg-lighter: #fafbfc;           /* Cinza mais claro - inputs e seções */
+    
+    /* Estados de Feedback */
+    --success-color: #22c55e;        /* Verde - ações bem-sucedidas */
+    --warning-color: #f59e0b;        /* Âmbar - avisos */
+    --danger-color: #ef4444;         /* Vermelho - erros */
+    
+    /* Sombras */
+    --shadow: 0 2px 8px rgba(0,0,0,0.08);          /* Sombra suave */
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.12);      /* Sombra média */
+    --shadow-lg: 0 8px 24px rgba(0,0,0,0.15);      /* Sombra grande */
+    
+    /* Layout */
+    --max-width: 1400px;             /* Largura máxima do container */
+    
+    /* Animações */
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ============================================================================
+   2. ESTILOS BASE (Reset e Configurações Globais)
+   ============================================================================
+   Normaliza elementos e define comportamento padrão
+ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 
+                 'Oxygen', 'Ubuntu', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;  /* Scroll suave */
+}
+
+body {
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    overflow-x: hidden;
+    line-height: 1.6;
+    font-size: 16px;
+}
+
+/* ============================================================================
+   3. HEADER - Componente Principal
+   ============================================================================
+   Barra superior com logo, busca e navegação
+ */
+
+/* Contenedor do header */
+.header {
+    background: #fff;
+    box-shadow: var(--shadow);
+    width: 100%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    transition: var(--transition);
+}
+
+/* Layout interno do header */
+.header-container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+/* Logo/Brand */
+.brand-name {
+    color: var(--secondary-color);
+    font-size: 20px;
+    font-weight: 700;
+    white-space: nowrap;
+    letter-spacing: -0.5px;
+}
+
+/* ============================================================================
+   4. BARRA DE BUSCA
+   ============================================================================
+   Campo de entrada e botão de busca
+ */
+
+.search-container {
+    display: flex;
+    flex: 1;
+    max-width: 500px;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.search-input {
+    width: 100%;
+    padding: 10px 16px;
+    border: none;
+    outline: none;
+    background: var(--bg-lighter);
+    font-size: 14px;
+}
+
+.search-input::placeholder {
+    color: #999;
+}
+
+.search-btn {
+    padding: 10px 24px;
+    background: var(--primary-color);
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    transition: var(--transition);
+    font-weight: 600;
+}
+
+.search-btn:hover {
+    background: #e55a2a;
+    transform: translateX(2px);
+}
+
+/* ============================================================================
+   5. NAVBAR - Navegação Principal (Desktop)
+   ============================================================================
+   Menu horizontal com links e dropdowns
+ */
+
+.navbar {
+    background: var(--secondary-color);
+    width: 100%;
+    box-shadow: var(--shadow);
+}
+
+.nav-menu {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 0;
+}
+
+/* Link de navegação com efeito de underline animado */
+.nav-link {
+    display: block;
+    padding: 14px 18px;
+    color: #fff;
+    text-decoration: none;
+    transition: var(--transition);
+    font-weight: 500;
+    font-size: 14px;
+    position: relative;
+}
+
+/* Underline animado (aparece ao hover/active) */
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 3px;
+    background: var(--primary-color);
+    transition: var(--transition);
+    transform: translateX(-50%);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 80%;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: rgba(255,255,255,0.1);
+}
+
+/* ============================================================================
+   6. DROPDOWNS - Menus Suspensos
+   ============================================================================
+   Submenus que aparecem ao passar o mouse
+ */
+
+.dropdown {
+    position: relative;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background: #fff;
+    min-width: 220px;
+    box-shadow: var(--shadow-lg);
+    top: 100%;
+    z-index: 1000;
+    border-radius: 8px;
+    margin-top: 4px;
+    overflow: hidden;
+}
+
+.dropdown-content a {
+    color: var(--secondary-color);
+    padding: 12px 20px;
+    text-decoration: none;
+    display: block;
+    transition: var(--transition);
+    font-size: 14px;
+}
+
+.dropdown-content a:hover {
+    background: var(--bg-light);
+    color: var(--primary-color);
+    padding-left: 24px;  /* Efeito de movimento ao hover */
+}
+
+.dropdown:hover .dropdown-content {
+    display: block;
+    animation: slideDown 0.2s ease-out;
+}
+
+/* Animação de entrada do dropdown */
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ============================================================================
+   7. ÍCONE DE MENU MOBILE (Hamburger)
+   ============================================================================
+   Botão para abrir/fechar menu em dispositivos móveis
+ */
+
+.mobile-menu-icon {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 25px;
+    height: 18px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+/* Linhas do hamburger */
+.mobile-menu-icon .bar {
+    height: 3px;
+    width: 100%;
+    background: var(--secondary-color);
+    border-radius: 2px;
+    transition: 0.3s;
+}
+
+/* Animações do hamburger quando aberto */
+.mobile-menu-icon.open .bar:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+}
+
+.mobile-menu-icon.open .bar:nth-child(2) {
+    opacity: 0;
+}
+
+.mobile-menu-icon.open .bar:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+}
+
+/* ============================================================================
+   8. FOOTER - Rodapé
+   ============================================================================
+   Seção inferior com informações e links
+ */
+
+.footer {
+    background: linear-gradient(135deg, var(--secondary-color) 0%, #003a6d 100%);
+    color: #fff;
+    padding: 50px 20px 0;
+    margin-top: 80px;
+}
+
+/* Grid de seções do footer */
+.footer-container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+}
+
+/* Seção individual do footer */
+.footer-section h3 {
+    color: var(--primary-color);
+    margin-bottom: 15px;
+    border-bottom: 3px solid var(--primary-color);
+    display: inline-block;
+    padding-bottom: 8px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.footer-section p,
+.footer-section address {
+    font-size: 14px;
+    line-height: 1.8;
+    color: rgba(255,255,255,0.9);
+}
+
+/* Rodapé inferior com copyright */
+.footer-bottom {
+    text-align: center;
+    padding: 25px 20px;
+    margin-top: 40px;
+    background: rgba(0,0,0,0.2);
+    font-size: 13px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+/* ============================================================================
+   9. RESPONSIVIDADE - Media Queries
+   ============================================================================
+   Ajustes para diferentes tamanhos de tela
+ */
+
+/* TABLETS E DISPOSITIVOS PEQUENOS (até 768px) */
+@media (max-width: 768px) {
+    /* Mostra o ícone de hamburger */
+    .mobile-menu-icon {
+        display: flex;
+        margin-left: 10px;
+        margin-right: 10px;
+
+    }
+
+    /* Reorganiza header para modo mobile */
+    .header-container {
+
+        flex-wrap: wrap;
+        order: 1;
+        
+    }
+    /* Barra de busca ocupa largura total */
+    .search-container {
+        width: 100%;
+        order: 5;
+        margin-top: 10px;
+        margin-left: 10px;
+        margin-right: 10px;
+        margin-bottom: 10px;
+    }
+
+ 
+    
+
+    /* Navbar fica oculta e aparece como dropdown */
+    .navbar {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        background: var(--secondary-color);
+    }
+
+    .navbar.active {
+        display: block;
+    }
+
+    /* Menu em coluna vertical */
+    .nav-menu {
+        flex-direction: column;
+    }
+
+    /* Dropdowns mudam comportamento em mobile */
+    .dropdown-content {
+        position: static;
+        background: var(--accent-color);
+        box-shadow: none;
+        display: none;
+    }
+
+    .dropdown:hover .dropdown-content {
+        display: block;
+    }
+
+    .dropdown-content a {
+        color: #fff;
+        padding-left: 40px;  /* Indentação para submenu */
+    }
+}
+
+/* DESKTOPS ULTRA-LARGOS (acima de 1920px) */
+@media (min-width: 1921px) {
+    :root {
+        --max-width: 1800px;
+    }
+
+    body {
+        font-size: 18px;
+    }
+
+    .brand-name {
+        font-size: 32px;
+    }
+}

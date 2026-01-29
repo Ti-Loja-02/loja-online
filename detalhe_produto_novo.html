@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="FB Móveis e Eletros - As melhores ofertas em móveis novos e usados em São Paulo.">
+    <meta name="theme-color" content="#FF6B35">
+    <title>FB Móveis e Eletros | Detalhes do Produto</title>
+    <link rel="stylesheet" href="css/headerFooter_comentado.css">
+    <link rel="stylesheet" href="css/detalhe_produto_novo.css">
+</head>
+
+<body>
+
+    <header class="header" role="banner">
+        <div class="header-container">
+            <button class="mobile-menu-icon" aria-label="Abrir menu" aria-expanded="false" aria-controls="navbar">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+
+            <div class="logo">
+                <a href="index.html" style="text-decoration: none;"
+                    aria-label="FB Móveis e Eletros - Produtos Novos">
+                    <h1 class="brand-name">FB Móveis e Eletros | <u>Novos</u></h1>
+                </a>
+            </div>
+
+            <!--form class="search-container" role="search" action="#" method="GET">
+                <input type="search" class="search-input" placeholder="O que você procura?"
+                    aria-label="Buscar produtos">
+                <button type="submit" class="search-btn">Buscar</button>
+            </form-->
+        </div>
+
+        <nav class="navbar" id="navbar" aria-label="Navegação principal">
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Início</a></li>
+                <li class="dropdown">
+                    <a href="produto_novo.html" class="nav-link">Produtos Novos ▾</a>
+                    <!--ul class="dropdown-content">
+                        <li><a href="#">Sofás Novos</a></li>
+                        <li><a href="#">Cozinhas Planejadas</a></li>
+                        <li><a href="#">Camas Box</a></li>
+                        <li><a href="#">Guarda-Roupas</a></li>
+                        <li><a href="#">Eletros de Vitrine</a></li>
+                    </ul-->
+                </li>
+                <li class="dropdown">
+                    <a href="produto_Usado.html" class="nav-link">Produtos Usados ▾</a>
+                    <!--ul class="dropdown-content">
+                        <li><a href="#">Geladeiras</a></li>
+                        <li><a href="#">Máquinas de Lavar</a></li>
+                        <li><a href="#">Mesas e Cadeiras</a></li>
+                        <li><a href="#">Armários de Aço</a></li>
+                        <li><a href="#">Móveis de Escritório</a></li>
+                    </ul-->
+                </li>
+                <li><a href="cadastroProduto.html" class="nav-link">Vender/Cadastrar</a></li>
+                <li><a href="#contatos" class="nav-link">Contatos</a></li>
+            </ul>
+        </nav>
+    </header>
+
+
+
+  <main class="container-detalhe" role="main">
+    <div id="produto-carregando" role="status" aria-live="polite">Carregando detalhes do produto...</div>
+    
+    <div id="produto-conteudo" class="hidden">
+        <div class="coluna-imagens">
+            <div class="main-image">
+                <img id="foto-principal" src="" alt="Imagem principal do produto">
+            </div>
+            <div class="thumbnails" id="galeria-fotos" role="region" aria-label="Galeria de fotos">
+                </div>
+        </div>
+
+        <div class="coluna-infos">
+            <nav class="breadcrumb" aria-label="Navegação de migalhas de pão">
+                <a href="produto_novo.html">Início</a> > <span id="bread-cat"></span>
+            </nav>
+            <h1 id="detalhe-nome"></h1>
+            <p class="estado-tag" id="detalhe-estado"></p>
+            
+            <div class="preco-container">
+                <span class="preco-valor" id="detalhe-preco"></span>
+                <p class="parcelamento">Em até 10x no cartão</p>
+            </div>
+            
+            <div class="acoes">
+                <a id="btn-whatsapp" href="#" target="_blank" rel="noopener noreferrer" class="btn-comprar-whatsapp">
+                    Tenho Interesse (WhatsApp)
+                </a>
+            </div>
+            <div class="acoes">
+                <a href="https://www.google.com/" target="_blank" rel="noopener noreferrer" class="btn-linkLoja">
+                    Finalizar Compra Na Loja
+                </a>
+            </div>
+
+            <div class="info-adicional">
+                <h3>Descrição</h3>
+                <p id="detalhe-descricao"></p>
+                
+                <h3>Especificações</h3>
+                <ul id="detalhe-especificacoes"></ul>
+            </div>
+        </div>
+    </div>
+</main>
+
+
+    <footer class="footer" id="contatos" role="contentinfo">
+        <div class="footer-container">
+            <section class="footer-section">
+                <h3>Onde Estamos</h3>
+                <address>
+                    <p>Rua Principal, 123</p>
+                    <p>São Paulo - SP | CEP: 01310-100</p>
+                    <p><strong>WhatsApp:</strong> <a href="tel:+5561993663961" style="color: inherit;">(61)
+                            99366-3961</a></p>
+                </address>
+            </section>
+            <section class="footer-section">
+                <h3>Sobre a FB Móveis</h3>
+                <p>O melhor preço da região para mobiliar o seu lar com economia e estilo.</p>
+            </section>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 FB Móveis e Eletros. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="js/headerFooter.js"></script>
+    <script src="js/detalhe_produto_novo.js"></script>
+    <script src="js/produto_novo.js"></script>
+    <script src="js/produtos.js"></script>
+</body>
+
+</html>
